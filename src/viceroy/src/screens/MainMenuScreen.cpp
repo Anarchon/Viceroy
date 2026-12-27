@@ -20,8 +20,8 @@ void MainMenuScreen::ensureMenuMusicPlaying() {
         return;
     }
     if (!_soundManager->isMusicPlaying() ||
-        _soundManager->getCurrentMusicTrack() != MusicTrack::Tenochtitlan) {
-        playMusic(MusicTrack::Tenochtitlan, true);
+        _soundManager->getCurrentMusicTrack() != MusicTrack::Natives) {
+        playMusic(MusicTrack::Natives, true);
     }
 }
 
