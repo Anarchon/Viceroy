@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.8] - 2026-12-26
+
 ### Added
 - Added `KingThroneScreen` (`src/viceroy/include/screens/KingThroneScreen.h`, `src/viceroy/src/screens/KingThroneScreen.cpp`) implementing all three MS-DOS full-screen Royal Throne Room scenes (`VICEROY.EXE 0x74a6e`): **1492 Royal Audience** (`KINGLSS1.PIK` + `<NATION>1.SS` + `KING1.SS` + `@VICEROY`/`@VICEROY2`, triggered on new game start with `MusicTrack::KingAudience`), **King Defeated** (`KINGLSS1.PIK` + `<NATION>1.SS` + `KINGLOSE.SS` + `@KINGLOSE`, chained between `@WINNING` and `ClosingCelebrationScreen` on Revolution Victory), and **King Victorious** (`KINGLSS2.PIK` + `<NATION>2.SS` + `KINGWIN.SS` + `@KINGWIN`, chained after `@LOSING1..3` on Revolution Defeat), rendering `FONTKING.FF` parchment calligraphy using the PIK's embedded palette indices (`0xF2` / `0x2F`) with fade-in/fade-out transitions.
 - Added **Royal Audience (1492 Intro)...**, **King Loses (Independence Won)...**, and **King Victorious (Revolution Lost)...** with a **Select Country Variation** (`@VICEROY_SEQUENCE_NATION`: England, France, Spain, Netherlands) picker to the **Play Sequences** (`@VICEROY_SEQUENCES`) menu in `extensions/GAME.TXT.EXT` and `GameScreenDialogs.cpp`.
