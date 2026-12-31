@@ -83,7 +83,17 @@ int main(int argc, char** argv) {
     }
 
     // Discover the primary built-in extensions/ directory (avoid double-merging build/extensions + ./extensions)
+    //
+    // Language resolution: the top-level extensions/ holds the default English
+    // overlays. If `[general] language` is set in the client config and the
+    // matching sibling subdirectory (e.g. extensions/de/) exists, that
+    // subdirectory REPLACES the top-level as the built-in overlay source so
+    // its EXT files land in place of the defaults (and the defaults are not
+    // double-applied, which would duplicate Viceroy's own menu entries). Base
+    // DOS asset language is independent — a player can mix a German DOS
+    // install with an English Viceroy UI or vice versa.
     Colonize::ExtensionLoadOptions extOptions;
+    std::filesystem::path extensionsRoot;
     {
         namespace fs = std::filesystem;
         std::vector<fs::path> candidates = {fs::path("extensions")};
@@ -102,10 +112,29 @@ int main(int argc, char** argv) {
             std::error_code ec;
             if (fs::exists(candidate, ec) && fs::is_directory(candidate, ec)) {
                 fs::path canonical = fs::weakly_canonical(candidate, ec);
-                std::string key = ec ? candidate.lexically_normal().string() : canonical.string();
-                extOptions.builtinOverlayDirs.push_back(std::move(key));
+                extensionsRoot = ec ? candidate.lexically_normal() : canonical;
                 break;
             }
+        }
+
+        // Prefer the language-specific subdirectory when it exists; fall back
+        // to the top-level extensions/ otherwise. The two are not stacked, so
+        // Viceroy's own menu entries are added exactly once.
+        fs::path chosenDir = extensionsRoot;
+        const std::string& lang = clientConfig.getLanguage();
+        if (!lang.empty() && !extensionsRoot.empty() &&
+            lang.find('/') == std::string::npos &&
+            lang.find('\\') == std::string::npos &&
+            lang.find("..") == std::string::npos) {
+            fs::path langDir = extensionsRoot / lang;
+            std::error_code ec;
+            if (fs::exists(langDir, ec) && fs::is_directory(langDir, ec)) {
+                fs::path canonical = fs::weakly_canonical(langDir, ec);
+                chosenDir = ec ? langDir.lexically_normal() : canonical;
+            }
+        }
+        if (!chosenDir.empty()) {
+            extOptions.builtinOverlayDirs.push_back(chosenDir.string());
         }
     }
     extOptions.userOverlayDirs = std::move(userExtDirs);

@@ -402,6 +402,8 @@ bool ClientConfig::load(const std::string& path) {
             }
         } else if (key == "soundfont") {
             _soundFontPath = val;
+        } else if (key == "language") {
+            _language = val;
         } else if (key == "assets_path") {
             _assetsPath = val;
         } else if (key == "saves_path") {
@@ -459,7 +461,11 @@ bool ClientConfig::save(const std::string& path) const {
         }
 
         out << "# Viceroy Client Configuration\n"
-            << "[display]\n"
+            << "[general]\n"
+            << "# Interface language (ISO 639-1 code; empty = default English overlays).\n"
+            << "# Picks `extensions/<language>/*.TXT.EXT` if that directory exists.\n"
+            << "language = " << _language << "\n"
+            << "\n[display]\n"
             << "ui_scale = " << _uiScale << "\n"
             << "fullscreen = " << (_fullscreen ? "true" : "false") << "\n"
             << "window_width = " << _windowWidth << "\n"

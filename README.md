@@ -1,13 +1,20 @@
 # Viceroy
 
 > [!IMPORTANT]
-> **Fork branch: `fix/mesa-scale-mode` — Mesa/OpenGL crash fix.**
-> This branch carries a single targeted patch submitted upstream as [maximecarey/Viceroy#41](https://github.com/maximecarey/Viceroy/pull/41):
+> **This fork's `master` carries two patches on top of upstream 0.9.8.**
 >
+> **1. Mesa/OpenGL crash fix** (`fix/mesa-scale-mode`, submitted upstream as [maximecarey/Viceroy#41](https://github.com/maximecarey/Viceroy/pull/41))
 > - Fixes a reproducible SIGSEGV in `MapViewportWidget::renderImpl` on Mesa + OpenGL (AMD / RADV, Mesa 26.x; reproduced on Steam Deck SteamOS 3 and Ubuntu 26.04) that hits shortly after the 1492 Royal Audience when the overworld starts rendering.
 > - Root cause: `SDL_SetTextureScaleMode` was being called every frame on an `SDL_TEXTUREACCESS_TARGET` texture; Mesa's `GL_SetTextureScaleMode` dereferences `texture->driverdata` which is NULL on repeat invocations.
 > - Fix: cache the last-applied scale mode in the widget and only re-issue the call when the user's `scaling_filter` setting actually changes; reset the cache whenever the texture itself is (re)created. ~12 LoC, no behaviour change on non-Mesa backends.
 > - Workaround without the patch: run with `SDL_RENDER_DRIVER=software`.
+>
+> **2. Interface-language overlays** (`Multilang`, fork-only)
+> - New client-config key `[general] language` (ISO 639-1 code) in `viceroy.cfg`.
+> - When set and `extensions/<lang>/` exists, that subdirectory is used in place of the top-level `extensions/` as the built-in overlay source — so Viceroy's own menu entries, labels and dialogs come out in the chosen language instead of English.
+> - `extensions/de/` ships as the first translation (`GAME.TXT.EXT`, `MENU.TXT.EXT`, `LABELS.TXT.EXT`, all `Viceroy Options` panels, save-slot management dialogs and sequence picker).
+> - Base DOS asset language stays independent — this only localises Viceroy's own additions, not the underlying Colonization strings.
+> - Leaving `language` empty keeps upstream behaviour unchanged.
 
 **Viceroy** is a modern, portable C++23 reimplementation of the classic 1994 turn-based strategy game **Sid Meier's Colonization**, originally created by Brian Reynolds and Sid Meier, and published by MicroProse.
 

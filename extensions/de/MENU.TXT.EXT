@@ -1,0 +1,17 @@
+;
+;       Viceroy Built-in Menu Extensions (Deutsch)
+;       Non-destructive overlay for MENU.TXT
+;       Ankerpunkte passen zur deutschen Basis-MENU.TXT.
+;
+
+@GAME
+@INHERIT
+@after=Soundoptionen
+  ~Viceroy-Optionen @id=viceroy_options @dialog=VICEROYOPTIONS
+
+@CUP
+@INHERIT
+@append
+  Sequenzen ab~spielen @id=cheat_sequences @dialog=VICEROY_SEQUENCES
+
+@END
