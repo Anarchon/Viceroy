@@ -1,5 +1,16 @@
 # Viceroy
 
+> [!IMPORTANT]
+> **Fork branch: `Multilang` — interface-language overlays.**
+> This branch adds a thin UI-localisation layer on top of upstream's existing `*.TXT.EXT` overlay machinery:
+>
+> - New client-config key `[general] language` (ISO 639-1 code) in `viceroy.cfg`.
+> - When set and `extensions/<lang>/` exists, that subdirectory is used in place of the top-level `extensions/` as the built-in overlay source — so Viceroy's own menu entries, labels and dialogs come out in the chosen language instead of English.
+> - `extensions/de/` ships as the first translation (`GAME.TXT.EXT`, `MENU.TXT.EXT`, `LABELS.TXT.EXT`, all `Viceroy Options` panels, save-slot management dialogs and sequence picker).
+> - Base DOS asset language stays independent — this only localises Viceroy's own additions, not the underlying Colonization strings.
+>
+> Leaving `language` empty keeps upstream behaviour unchanged.
+
 **Viceroy** is a modern, portable C++23 reimplementation of the classic 1994 turn-based strategy game **Sid Meier's Colonization**, originally created by Brian Reynolds and Sid Meier, and published by MicroProse.
 
 The project aims to faithfully preserve and modernize the original DOS game experience on contemporary operating systems (Linux, Windows, macOS) with native high-resolution presentation, cross-platform audio mixing, polyphonic General MIDI soundtrack playback, and comprehensive asset parsing tools.

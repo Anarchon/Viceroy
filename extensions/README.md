@@ -8,8 +8,26 @@ This directory is copied automatically into `build/extensions/` by CMake (`copy_
 
 1. **Mandatory Base Files:** `<assetsPath>/<FILE>.TXT`
 2. **Built-in Extensions:** `extensions/<FILE>.TXT.EXT`
-3. **Asset Sidecar Overlays:** `<assetsPath>/<FILE>.TXT.EXT`
-4. **User / Scenario Overlays:** `--ext=<dir>/<FILE>.TXT.EXT` (repeatable; later directories win)
+3. **Language Overlay:** `extensions/<language>/<FILE>.TXT.EXT` (loaded when `[general] language` is set in the client config and the matching subdirectory exists)
+4. **Asset Sidecar Overlays:** `<assetsPath>/<FILE>.TXT.EXT`
+5. **User / Scenario Overlays:** `--ext=<dir>/<FILE>.TXT.EXT` (repeatable; later directories win)
+
+## Interface Language Overlays (`extensions/<lang>/`)
+
+Viceroy ships English overlays at the top level of `extensions/`. Additional languages are stored as subdirectories using ISO 639-1 codes:
+
+- `extensions/de/` — German translation of the Viceroy-added menu, labels, and dialogs.
+
+Select the interface language in `viceroy.cfg`:
+
+```ini
+[general]
+# Interface language (ISO 639-1 code; empty = default English overlays).
+# Picks `extensions/<language>/*.TXT.EXT` if that directory exists.
+language = de
+```
+
+The base game asset language (English, German, French, …) is independent from the Viceroy interface language — a player with the German DOS release can run the English Viceroy UI on top, or vice versa. Note that `*.EXT` `@after=` / `@before=` text anchors must match the base-game language a translation was authored against, so a language overlay intended to be used with any base language should prefer index-based anchors.
 
 ## Supported Directives
 

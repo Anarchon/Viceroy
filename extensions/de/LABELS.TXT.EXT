@@ -1,0 +1,12 @@
+;
+;       Viceroy Built-in Label Extensions (Deutsch)
+;
+
+@MISC
+@INHERIT
+Pazifik
+Warten Sie, bis Sie am Zug sind
+(Leertaste zum Ueberspringen)
+Unbewaffnet
+
+@END

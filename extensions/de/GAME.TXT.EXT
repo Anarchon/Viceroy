@@ -1,0 +1,142 @@
+;
+;       Viceroy Built-in Dialog Extensions (Deutsch)
+;
+
+@BEGINMENU
+@INHERIT
+@lines
+@replace=0
+{VICEROY} Version %STRING0 -- %STRING1
+@options
+@before=Ruhmeshalle besuchen
+Viceroy-~Optionen @id=viceroy_options @dialog=VICEROYOPTIONS
+
+@VICEROYOPTIONS
+@width=230
+Viceroy-Optionen festlegen
+@options
+~Anzeige & Skalierung... @id=menu_display @dialog=VICEROY_DISPLAY
+~Steuerung & Kamera... @id=menu_controls @dialog=VICEROY_CONTROLS
+A~udio & SoundFont... @id=menu_audio @dialog=VICEROY_AUDIO
+~Spielregeln & Grenzen... @id=menu_gameplay @dialog=VICEROY_GAMEPLAY
+~Pfade & Assets... @id=menu_paths @dialog=VICEROY_PATHS
+
+@VICEROY_DISPLAY
+@width=260
+@checkbox
+Anzeige- & Skalierungsoptionen
+@options
+UI-~Skalierung @id=ui_scale @type=dropdown @choices=Auto|1x|2x|3x|4x
+Fenster-~Auflsung @id=window_resolution @type=dropdown
+~Vollbild @id=fullscreen
+@choices=Quadrat (1:1)|CRT (4:3)
+Pixel-~Verh`ltnis @id=pixel_aspect @type=dropdown
+Skalierungs-~Filter @id=scaling_filter @type=dropdown @choices=Pixelgenau|Linear
+V~Sync @id=vsync
+Berater-/~Koloniebildschirm im Fenster @id=windowed_subscreens
+
+@VICEROY_CONTROLS
+@width=260
+@checkbox
+Steuerungs- & Kameraoptionen
+@options
+@choices=Immer|Nur im Vollbild|Aus
+~Randscrollen @id=edge_scroll @type=dropdown
+@choices=3 Felder/s|6 Felder/s|12 Felder/s
+Randscroll-~Tempo @id=edge_scroll_speed @type=dropdown
+Einheiten-~Animation @id=animation_speed @type=dropdown @choices=Klassisch|Schnell|Sofort
+~Weiches Mausrad-Zoomen @id=smooth_zoom
+~Opening-Sequenz berspringen @id=skip_intro
+
+@VICEROY_AUDIO
+@width=280
+@checkbox
+Audio- & SoundFont-Optionen
+@options
+~Gesamtlautst`rke @id=master_volume @type=dropdown @choices=0%|25%|50%|75%|100%
+~Musiklautst`rke @id=music_volume @type=dropdown @choices=0%|25%|50%|75%|100%
+~Effektlautst`rke @id=sfx_volume @type=dropdown @choices=0%|25%|50%|75%|100%
+Musik-~Hall (GM Reverb) @id=music_echo
+Eigenen ~SoundFont nutzen @id=use_custom_soundfont
+Sound~Font-Pfad: @id=soundfont @type=file
+
+@VICEROY_GAMEPLAY
+@width=260
+@checkbox
+Spielregeln & Grenzen
+@options
+Klassische ~Grenzen erzwingen (300/100) @id=enforce_classic_limits
+Schiffe auf ~Flssen zulassen @id=allow_river_navigation
+Verlassen befestigter ~Kolonien zulassen @id=allow_abandon_fortified_colony
+@choices=50 ms|100 ms|150 ms|200 ms|250 ms|300 ms|400 ms|500 ms|600 ms|750 ms|1000 ms
+Einheiten-~Tempo @id=unit_move_speed_ms @type=dropdown
+@choices=25 ms|50 ms|100 ms|150 ms|200 ms|250 ms|300 ms|400 ms|500 ms
+~Schnelles Tempo @id=unit_fast_move_speed_ms @type=dropdown
+@choices=1 Feld|2 Felder|3 Felder|4 Felder|5 Felder|8 Felder|12 Felder
+Sichtweite fr fremde ~Bewegungen @id=foreign_move_sight_radius @type=dropdown
+
+@VICEROY_PATHS
+@width=280
+Pfade & Assets
+(nderungen am Asset-Pfad gelten beim n`chsten Start.)
+@options
+Asset-~Verzeichnis: @id=assets_path @type=dir
+Viceroy-~Speicherverzeichnis: @id=saves_path @type=dir
+
+@VICEROY_SAVE_LABELS
+Neuer Viceroy-Speicherstand...
+[VSV]
+[AUTO]
+
+@VICEROY_NEWSAVE
+@width=240
+@advisor=none
+Viceroy-Spiel sichern
+Name fr diesen Speicherstand eingeben:
+@options
+Name: @id=save_name @type=input
+~Sichern @id=confirm_save
+~Abbrechen @id=cancel_save
+
+@VICEROY_DELETESAVE
+@width=230
+@advisor=none
+Speicherstand lschen?
+%STRING0 (%STRING1) endgltig lschen?
+@options
+~Abbrechen @id=cancel_delete
+~Lschen @id=confirm_delete
+
+@VICEROY_OVERWRITESAVE
+@width=230
+@advisor=none
+Speicherstand berschreiben?
+Ein Speicherstand mit dem Namen %STRING0 existiert bereits. Ueberschreiben?
+@options
+~Abbrechen @id=cancel_overwrite
+Uebersch~reiben @id=confirm_overwrite
+
+@VICEROY_SEQUENCES
+@width=230
+@advisor=none
+Animations-Sequenz abspielen
+@options
+~Knigliche Audienz (Intro 1492)... @id=seq_king_intro
+Knigliche ~Audienz (Steuerforderung) @id=seq_king_audience
+Knig ~verliert (Unabh`ngigkeit gewonnen)... @id=seq_king_lose
+Knig ~siegt (Revolution verloren)... @id=seq_king_win
+~Opening-Sequenz @id=seq_opening_cinematic
+~Unabh`ngigkeitserkl`rung @id=seq_declaration
+Sieges~feier @id=seq_closing_celebration
+
+@VICEROY_SEQUENCE_NATION
+@width=200
+@advisor=none
+Land ausw`hlen
+@options
+~England @id=nat_english
+~Frankreich @id=nat_french
+~Spanien @id=nat_spanish
+~Niederlande @id=nat_dutch
+
+@END

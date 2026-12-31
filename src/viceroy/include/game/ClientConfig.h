@@ -146,6 +146,14 @@ public:
     const std::map<std::string, bool>& getCustomBools() const { return _customBools; }
     const std::map<std::string, std::string>& getCustomStrings() const { return _customStrings; }
 
+    // Interface language — names a subdirectory under `extensions/` containing
+    // `*.TXT.EXT` overlays that translate Viceroy's own menus, dialogs, and
+    // dynamically added strings. Empty or missing selects the default English
+    // overlays shipped at the top level of `extensions/`. Independent from the
+    // base DOS asset language.
+    const std::string& getLanguage() const { return _language; }
+    void setLanguage(const std::string& code) { _language = code; }
+
 private:
     std::string _filePath;
     int _uiScale = 0;
@@ -172,6 +180,7 @@ private:
     std::string _assetsPath;
     std::string _savesPath;
     int _vsvAutosaveSlots = 5;
+    std::string _language;
     std::map<std::string, bool> _customBools;
     std::map<std::string, std::string> _customStrings;
 };
